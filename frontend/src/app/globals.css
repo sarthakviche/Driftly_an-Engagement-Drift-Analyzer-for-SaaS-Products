@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-800;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-white border border-surface-200 rounded-xl shadow-sm;
+  }
+
+  /* Stat badge */
+  .badge-active   { @apply inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-active-light text-active; }
+  .badge-decline  { @apply inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-decline-light text-decline; }
+  .badge-risk     { @apply inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-risk-light text-risk; }
+
+  /* Button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700
+           text-white text-sm font-medium transition-colors duration-150 cursor-pointer;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-surface-300
+           hover:bg-surface-100 text-surface-700 text-sm font-medium transition-colors duration-150 cursor-pointer;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead tr {
+    @apply border-b border-surface-200;
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-surface-500 uppercase tracking-wider;
+  }
+  .data-table tbody tr {
+    @apply border-b border-surface-100 hover:bg-surface-50 transition-colors;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 text-surface-700;
+  }
+}
