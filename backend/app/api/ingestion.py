@@ -11,18 +11,22 @@ Data ingestion endpoints:
 import csv
 import io
 import logging
+import json
 from datetime import datetime, timezone
+from typing import Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status, BackgroundTasks
 from sqlalchemy.orm import Session as DBSession
 
 from app.database import get_db
 from app.models.user import User
 from app.models.session import Session
 from app.models.event import Event
+from app.models.ingestion_log import IngestionLog
 from app.schemas.user import UserCreate, UserRead
 from app.schemas.session import SessionCreate, SessionRead
 from app.schemas.event import EventCreate, EventRead
+from app.api.dependencies import get_current_org
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Ingestion"])
@@ -33,7 +37,7 @@ router = APIRouter(tags=["Ingestion"])
 @router.post("/users", response_model=UserRead, status_code=status.HTTP_201_CREATED)
 def create_user(payload: UserCreate, db: DBSession = Depends(get_db)):
     """Create a new user. Server assigns id and created_at."""
-    user = User()
+    user = User(org_id=payload.org_id)
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -58,8 +62,9 @@ def create_session(payload: SessionCreate, db: DBSession = Depends(get_db)):
 
     session = Session(
         user_id=payload.user_id,
-        session_start=payload.session_start,
-        session_end=payload.session_end,
+        org_id=payload.org_id,
+        start_time=payload.start_time,
+        end_time=payload.end_time,
         duration=payload.duration,
     )
     db.add(session)
@@ -78,8 +83,12 @@ def create_event(payload: EventCreate, db: DBSession = Depends(get_db)):
 
     event = Event(
         user_id=payload.user_id,
+        org_id=payload.org_id,
+        session_id=payload.session_id,
         event_type=payload.event_type,
+        feature_name=payload.feature_name,
         timestamp=payload.timestamp,
+        event_metadata=payload.metadata,
     )
     db.add(event)
     db.commit()
@@ -90,20 +99,14 @@ def create_event(payload: EventCreate, db: DBSession = Depends(get_db)):
 # ── CSV Bulk Ingestion ────────────────────────────────────────────────────────
 
 @router.post("/ingest/csv")
-async def ingest_csv(file: UploadFile = File(...), db: DBSession = Depends(get_db)):
+async def ingest_csv(
+    file: UploadFile = File(...), 
+    db: DBSession = Depends(get_db),
+    org_id: int = Depends(get_current_org)
+):
     """
     Bulk-ingest from a CSV file.
-
-    Supported formats (detected by column headers):
-
-    Sessions CSV:
-        user_id, session_start, session_end, duration
-
-    Events CSV:
-        user_id, event_type, timestamp
-
-    The endpoint auto-detects which type based on the header row.
-    Returns counts of rows inserted.
+    Logs ingestion result to ingestion_logs table.
     """
     if not file.filename or not file.filename.endswith(".csv"):
         raise HTTPException(status_code=400, detail="Only .csv files are accepted")
@@ -117,51 +120,104 @@ async def ingest_csv(file: UploadFile = File(...), db: DBSession = Depends(get_d
     events_added = 0
     errors = []
 
-    if "session_start" in headers:
-        # ── Session CSV ───────────────────────────────────────────────────
-        for i, row in enumerate(reader, start=2):  # row 1 = header
-            try:
-                uid = int(row["user_id"])
-                if not db.get(User, uid):
-                    errors.append(f"Row {i}: user {uid} not found")
-                    continue
-
-                start = datetime.fromisoformat(row["session_start"].strip())
-                end = datetime.fromisoformat(row["session_end"].strip()) if row.get("session_end", "").strip() else None
-                dur_raw = row.get("duration", "").strip()
-                dur = float(dur_raw) if dur_raw else None
-
-                if dur is None and end is not None:
-                    dur = max(0.0, (end - start).total_seconds())
-
-                db.add(Session(user_id=uid, session_start=start, session_end=end, duration=dur))
-                sessions_added += 1
-            except Exception as exc:
-                errors.append(f"Row {i}: {exc}")
-
-    elif "event_type" in headers:
-        # ── Event CSV ─────────────────────────────────────────────────────
-        for i, row in enumerate(reader, start=2):
-            try:
-                uid = int(row["user_id"])
-                if not db.get(User, uid):
-                    errors.append(f"Row {i}: user {uid} not found")
-                    continue
-
-                ts = datetime.fromisoformat(row["timestamp"].strip())
-                db.add(Event(user_id=uid, event_type=row["event_type"].strip(), timestamp=ts))
-                events_added += 1
-            except Exception as exc:
-                errors.append(f"Row {i}: {exc}")
-    else:
-        raise HTTPException(
-            status_code=400,
-            detail="CSV headers not recognised. Expected 'session_start' or 'event_type' column."
-        )
-
+    # Create ingestion log entry
+    log = IngestionLog(
+        org_id=org_id,
+        file_name=file.filename,
+        status="processing"
+    )
+    db.add(log)
     db.commit()
+    db.refresh(log)
+
+    def ensure_user(uid: int):
+        if not db.get(User, uid):
+            db.add(User(id=uid, org_id=org_id))
+            db.flush()
+
+    try:
+        if "start_time" in headers:
+            # ── Session CSV ───────────────────────────────────────────────────
+            for i, row in enumerate(reader, start=2):  # row 1 = header
+                try:
+                    uid = int(row["user_id"])
+                    ensure_user(uid)
+                    
+                    start = datetime.fromisoformat(row["start_time"].strip())
+                    end = datetime.fromisoformat(row["end_time"].strip()) if row.get("end_time", "").strip() else None
+                    dur_raw = row.get("duration", "").strip()
+                    dur = float(dur_raw) if dur_raw else None
+
+                    if dur is None and end is not None:
+                        dur = max(0.0, (end - start).total_seconds())
+
+                    db.add(Session(user_id=uid, org_id=org_id, start_time=start, end_time=end, duration=dur))
+                    sessions_added += 1
+                except Exception as exc:
+                    errors.append(f"Row {i}: {exc}")
+
+        elif "event_type" in headers:
+            # ── Event CSV ─────────────────────────────────────────────────────
+            for i, row in enumerate(reader, start=2):
+                try:
+                    uid = int(row["user_id"])
+                    ensure_user(uid)
+                    
+                    sess_id_raw = row.get("session_id", "").strip()
+                    sess_id = int(sess_id_raw) if sess_id_raw else None
+                    
+                    feat_raw = row.get("feature_name", "").strip()
+                    feat = feat_raw if feat_raw else None
+
+                    meta_raw = row.get("metadata", "").strip()
+                    meta = json.loads(meta_raw) if meta_raw else None
+
+                    ts = datetime.fromisoformat(row["timestamp"].strip())
+                    db.add(Event(
+                        user_id=uid, 
+                        org_id=org_id,
+                        session_id=sess_id,
+                        event_type=row["event_type"].strip(), 
+                        feature_name=feat,
+                        timestamp=ts,
+                        event_metadata=meta
+                    ))
+                    events_added += 1
+                except Exception as exc:
+                    errors.append(f"Row {i}: {exc}")
+        else:
+            raise ValueError("CSV headers not recognised. Expected 'start_time' or 'event_type' column.")
+            
+        if errors and (sessions_added > 0 or events_added > 0):
+            log.status = "partial"
+        elif errors:
+            log.status = "failed"
+        else:
+            log.status = "success"
+
+        log.rows_processed = sessions_added + events_added
+        if errors:
+            log.error_message = "\\n".join(errors[:10])
+
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        log_db = db.get(IngestionLog, log.id)
+        if log_db:
+            log_db.status = "failed"
+            log_db.error_message = str(e)
+            db.commit()
+        raise HTTPException(status_code=400, detail=str(e))
+
     return {
+        "status": log.status,
         "sessions_added": sessions_added,
         "events_added": events_added,
         "errors": errors[:20],  # cap error list
     }
+
+
+@router.get("/ingestion-logs")
+def get_ingestion_logs(db: DBSession = Depends(get_db), org_id: int = Depends(get_current_org)):
+    logs = db.query(IngestionLog).filter(IngestionLog.org_id == org_id).order_by(IngestionLog.created_at.desc()).limit(50).all()
+    return logs

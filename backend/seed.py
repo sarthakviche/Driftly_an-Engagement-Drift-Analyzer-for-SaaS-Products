@@ -1,157 +1,99 @@
-"""
-seed.py
-───────
-Generates realistic sample data and seeds the database.
-
-Creates:
-- 50 users
-- Sessions spanning 10 weeks per user (with declining activity in recent weeks)
-- Events correlated with sessions
-- Runs metric computation + drift detection so the dashboard works immediately
-
-Run: python seed.py
-"""
-
+import asyncio
+import logging
+from datetime import datetime, timezone, timedelta
 import random
-import sys
-from datetime import datetime, timedelta, timezone
 
-# Ensure the app package is importable when run from /backend
-sys.path.insert(0, ".")
-
-from app.database import SessionLocal, engine
+from sqlalchemy.orm import Session
+from app.database import SessionLocal, engine, Base
 from app.models.user import User
-from app.models.session import Session
+from app.models.session import Session as UserSession
 from app.models.event import Event
-from app.services.analytics import compute_engagement_metrics, compute_retention_status
+from app.models.organization import Organization
+from app.models.auth_user import AuthUser
+from app.models.engagement_metric import EngagementMetric
+from app.models.retention_status import RetentionStatus
+from app.models.feature_usage import FeatureUsage
+from app.services.auth import hash_password
 
-# ── Reproducible randomness ────────────────────────────────────────────────────
-random.seed(42)
-
-EVENT_TYPES = [
-    "page_view", "button_click", "search", "video_play",
-    "form_submit", "feature_use", "download", "share",
-]
-
-# ── Control knobs ─────────────────────────────────────────────────────────────
-NUM_USERS = 50
-NUM_WEEKS = 10          # Historical depth
-NOW = datetime.now(timezone.utc)
-
-
-def week_start(weeks_ago: int) -> datetime:
-    """Return the Monday midnight UTC of a given week."""
-    today = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
-    monday = today - timedelta(days=today.weekday())
-    return monday - timedelta(weeks=weeks_ago)
-
-
-def make_session(user_id: int, week_offset: int, sessions_this_week: int):
-    """Generate sessions randomly within a given week window."""
-    sessions = []
-    ws = week_start(week_offset)
-    for _ in range(sessions_this_week):
-        start_offset = random.uniform(0, 6 * 24 * 3600)  # random time in the week
-        start = ws + timedelta(seconds=start_offset)
-        duration = random.uniform(120, 3600)              # 2 min – 1 hour
-        end = start + timedelta(seconds=duration)
-        sessions.append(
-            Session(
-                user_id=user_id,
-                session_start=start,
-                session_end=end,
-                duration=duration,
-            )
-        )
-    return sessions
-
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 def seed():
+    # Create tables if they don't exist
+    Base.metadata.create_all(bind=engine)
+    
     db = SessionLocal()
-    try:
-        # ── Idempotency check ─────────────────────────────────────────────
-        user_count = db.query(User).count()
-        if user_count > 0:
-            print(f"Database already contains {user_count} users. Skipping seed.")
-            return
+    
+    # 0. Check if already seeded
+    existing_admin = db.query(AuthUser).filter(AuthUser.email == "admin@driftly.com").first()
+    if existing_admin:
+        logger.info("Database already seeded. Skipping.")
+        return
 
-        print("Seeding database...")
-
-        # ── Users ─────────────────────────────────────────────────────────
-        users = []
-        for i in range(NUM_USERS):
-            user = User(created_at=NOW - timedelta(weeks=NUM_WEEKS + 2))
-            db.add(user)
-        db.flush()
-        users = db.query(User).all()
-        print(f"  Created {len(users)} users")
-
-        # ── Sessions + Events ─────────────────────────────────────────────
-        session_count = 0
-        event_count = 0
-
-        for user in users:
-            # Randomly assign behaviour profile
-            profile = random.choices(
-                ["active", "declining", "at_risk"],
-                weights=[50, 30, 20],
-            )[0]
-
-            for week_offset in range(NUM_WEEKS, 0, -1):
-                # Base sessions per week depends on profile + recency
-                if profile == "active":
-                    base = random.randint(3, 7)
-                    decay = 0.95  # nearly no decay
-                elif profile == "declining":
-                    base = random.randint(3, 6)
-                    decay = 0.75  # 25% weekly decay
-                else:  # at_risk
-                    base = random.randint(2, 5)
-                    decay = 0.50  # 50% weekly decay
-
-                # Apply decay: recent weeks have fewer sessions
-                weeks_from_past = NUM_WEEKS - week_offset
-                sessions_this_week = max(0, int(base * (decay ** weeks_from_past)))
-
-                sessions = make_session(user.id, week_offset, sessions_this_week)
-                db.add_all(sessions)
-                session_count += len(sessions)
-
-                # Events: 2-8 per session
-                for s in sessions:
-                    num_events = random.randint(2, 8)
-                    for _ in range(num_events):
-                        ts_offset = random.uniform(0, (s.duration or 120))
-                        db.add(
-                            Event(
-                                user_id=user.id,
-                                event_type=random.choice(EVENT_TYPES),
-                                timestamp=s.session_start + timedelta(seconds=ts_offset),
-                            )
-                        )
-                        event_count += 1
-
-        db.commit()
-        print(f"  Created {session_count} sessions, {event_count} events")
-
-        # ── Compute analytics ─────────────────────────────────────────────
-        print("  Computing engagement metrics...")
-        m = compute_engagement_metrics(db)
-        print(f"    → {m} metric rows")
-
-        print("  Computing retention status...")
-        r = compute_retention_status(db)
-        print(f"    → {r} retention rows")
-
-        print("Seed complete ✅")
-
-    except Exception as exc:
-        db.rollback()
-        print(f"Seed failed: {exc}")
-        raise
-    finally:
-        db.close()
-
+    # 1. Create Organization
+    org = Organization(name="Acme Corp")
+    db.add(org)
+    db.commit()
+    db.refresh(org)
+    
+    # 2. Create Auth User
+    admin = AuthUser(
+        email="admin@driftly.com",
+        hashed_password=hash_password("password123"),
+        full_name="Admin User",
+        org_id=org.id
+    )
+    db.add(admin)
+    db.commit()
+    
+    # 3. Create Users
+    users = []
+    for _ in range(50):
+        u = User(org_id=org.id)
+        db.add(u)
+        users.append(u)
+    db.commit()
+    
+    # 4. Create Sessions & Events
+    now = datetime.now(timezone.utc)
+    features = ["Quick Order", "Analytics Hub", "User Segments", "Global Search"]
+    
+    for u in users:
+        # Create 1-10 sessions per user in the last 30 days
+        num_sessions = random.randint(1, 10)
+        for i in range(num_sessions):
+            start_time = now - timedelta(days=random.randint(1, 30), hours=random.randint(0, 23))
+            duration = random.randint(30, 3600)
+            end_time = start_time + timedelta(seconds=duration)
+            
+            s = UserSession(
+                user_id=u.id,
+                org_id=org.id,
+                start_time=start_time,
+                end_time=end_time,
+                duration=duration
+            )
+            db.add(s)
+            db.flush()
+            
+            # Create 1-5 events per session
+            num_events = random.randint(1, 5)
+            for j in range(num_events):
+                event_type = random.choice(["page_view", "button_click", "feature_use"])
+                feature = random.choice(features) if event_type == "feature_use" else None
+                
+                e = Event(
+                    user_id=u.id,
+                    org_id=org.id,
+                    session_id=s.id,
+                    event_type=event_type,
+                    feature_name=feature,
+                    timestamp=start_time + timedelta(seconds=random.randint(0, duration))
+                )
+                db.add(e)
+                
+    db.commit()
+    logger.info("Database seeded successfully with org, auth user, users, sessions, and events.")
 
 if __name__ == "__main__":
     seed()

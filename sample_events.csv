@@ -1,0 +1,6 @@
+user_id,event_type,timestamp,session_id,feature_name,metadata
+1,page_view,2026-04-18T10:00:00Z,,Dashboard,"{""browser"": ""Chrome""}"
+1,feature_use,2026-04-18T10:05:00Z,,Quick Order,
+2,button_click,2026-04-18T11:15:00Z,,Analytics Hub,"{""button_id"": ""export_btn""}"
+3,feature_use,2026-04-18T12:00:00Z,,User Segments,
+1,page_view,2026-04-18T14:20:00Z,,Global Search,
