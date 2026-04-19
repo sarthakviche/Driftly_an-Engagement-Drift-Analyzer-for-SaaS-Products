@@ -11,7 +11,6 @@ Changes:
 
 from alembic import op
 import sqlalchemy as sa
-from sqlalchemy.dialects import postgresql
 
 revision = "0002_add_ingestion_logs_and_event_columns"
 down_revision = "0001_initial"
@@ -40,7 +39,7 @@ def upgrade() -> None:
     )
     op.add_column(
         "events",
-        sa.Column("metadata", postgresql.JSONB(astext_type=sa.Text()), nullable=True),
+        sa.Column("metadata", sa.JSON(), nullable=True),
     )
 
     # Indexes for new event columns
