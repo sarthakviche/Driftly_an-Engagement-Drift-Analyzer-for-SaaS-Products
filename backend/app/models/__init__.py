@@ -9,5 +9,6 @@ from app.models.session import Session
 from app.models.event import Event
 from app.models.engagement_metric import EngagementMetric
 from app.models.retention_status import RetentionStatus
+from app.models.ingestion_log import IngestionLog
 
-__all__ = ["User", "Session", "Event", "EngagementMetric", "RetentionStatus"]
+__all__ = ["User", "Session", "Event", "EngagementMetric", "RetentionStatus", "IngestionLog"]
