@@ -4,3 +4,59 @@ user_id,event_type,timestamp,session_id,feature_name,metadata
 2,button_click,2026-04-18T11:15:00Z,,Analytics Hub,"{""button_id"": ""export_btn""}"
 3,feature_use,2026-04-18T12:00:00Z,,User Segments,
 1,page_view,2026-04-18T14:20:00Z,,Global Search,
+user_id,event_type,timestamp,session_id,feature_name,metadata
+7,page_view,2026-04-18T09:05:00Z,sess_201,Dashboard,"{""browser"": ""Chrome""}"
+7,feature_use,2026-04-18T09:07:00Z,sess_201,Reports,
+7,button_click,2026-04-18T09:08:30Z,sess_201,Reports,"{""button_id"": ""download_pdf""}"
+
+8,page_view,2026-04-18T09:15:00Z,sess_202,Dashboard,"{""browser"": ""Firefox""}"
+8,feature_use,2026-04-18T09:17:10Z,sess_202,Quick Order,
+8,button_click,2026-04-18T09:18:20Z,sess_202,Quick Order,"{""button_id"": ""submit_order""}"
+
+9,page_view,2026-04-18T09:25:00Z,sess_203,Dashboard,"{""browser"": ""Safari""}"
+9,feature_use,2026-04-18T09:27:40Z,sess_203,Global Search,
+9,button_click,2026-04-18T09:28:10Z,sess_203,Global Search,"{""button_id"": ""search_icon""}"
+
+10,page_view,2026-04-18T09:40:00Z,sess_204,Dashboard,"{""browser"": ""Edge""}"
+10,feature_use,2026-04-18T09:42:00Z,sess_204,Analytics Hub,
+10,button_click,2026-04-18T09:43:30Z,sess_204,Analytics Hub,"{""button_id"": ""filter_apply""}"
+
+11,page_view,2026-04-18T10:10:00Z,sess_205,Dashboard,"{""browser"": ""Chrome""}"
+11,feature_use,2026-04-18T10:12:00Z,sess_205,User Segments,
+11,button_click,2026-04-18T10:13:15Z,sess_205,User Segments,"{""button_id"": ""create_segment""}"
+
+12,page_view,2026-04-18T10:30:00Z,sess_206,Dashboard,"{""browser"": ""Firefox""}"
+12,feature_use,2026-04-18T10:32:30Z,sess_206,Reports,
+12,button_click,2026-04-18T10:33:00Z,sess_206,Reports,"{""button_id"": ""export_csv""}"
+
+13,page_view,2026-04-18T10:50:00Z,sess_207,Dashboard,"{""browser"": ""Safari""}"
+13,feature_use,2026-04-18T10:52:10Z,sess_207,Quick Order,
+13,button_click,2026-04-18T10:53:45Z,sess_207,Quick Order,"{""button_id"": ""submit_order""}"
+
+14,page_view,2026-04-18T11:05:00Z,sess_208,Dashboard,"{""browser"": ""Edge""}"
+14,feature_use,2026-04-18T11:06:40Z,sess_208,Global Search,
+14,button_click,2026-04-18T11:07:10Z,sess_208,Global Search,"{""button_id"": ""result_click""}"
+
+15,page_view,2026-04-18T11:20:00Z,sess_209,Dashboard,"{""browser"": ""Chrome""}"
+15,feature_use,2026-04-18T11:22:30Z,sess_209,Analytics Hub,
+15,button_click,2026-04-18T11:23:50Z,sess_209,Analytics Hub,"{""button_id"": ""export_btn""}"
+
+16,page_view,2026-04-18T11:45:00Z,sess_210,Dashboard,"{""browser"": ""Firefox""}"
+16,feature_use,2026-04-18T11:47:00Z,sess_210,User Segments,
+16,button_click,2026-04-18T11:48:20Z,sess_210,User Segments,"{""button_id"": ""edit_segment""}"
+
+17,page_view,2026-04-18T12:10:00Z,sess_211,Dashboard,"{""browser"": ""Chrome""}"
+17,feature_use,2026-04-18T12:12:15Z,sess_211,Reports,
+17,button_click,2026-04-18T12:13:00Z,sess_211,Reports,"{""button_id"": ""download_pdf""}"
+
+18,page_view,2026-04-18T12:25:00Z,sess_212,Dashboard,"{""browser"": ""Safari""}"
+18,feature_use,2026-04-18T12:27:30Z,sess_212,Quick Order,
+18,button_click,2026-04-18T12:28:40Z,sess_212,Quick Order,"{""button_id"": ""submit_order""}"
+
+19,page_view,2026-04-18T12:40:00Z,sess_213,Dashboard,"{""browser"": ""Edge""}"
+19,feature_use,2026-04-18T12:42:20Z,sess_213,Analytics Hub,
+19,button_click,2026-04-18T12:43:10Z,sess_213,Analytics Hub,"{""button_id"": ""filter_apply""}"
+
+20,page_view,2026-04-18T13:00:00Z,sess_214,Dashboard,"{""browser"": ""Chrome""}"
+20,feature_use,2026-04-18T13:02:30Z,sess_214,Global Search,
+20,button_click,2026-04-18T13:03:00Z,sess_214,Global Search,"{""button_id"": ""search_icon""}"

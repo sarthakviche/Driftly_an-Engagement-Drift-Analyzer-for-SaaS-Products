@@ -37,7 +37,7 @@ router = APIRouter(tags=["Ingestion"])
 @router.post("/users", response_model=UserRead, status_code=status.HTTP_201_CREATED)
 def create_user(payload: UserCreate, db: DBSession = Depends(get_db)):
     """Create a new user. Server assigns id and created_at."""
-    user = User(org_id=payload.org_id)
+    user = User()
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -62,9 +62,8 @@ def create_session(payload: SessionCreate, db: DBSession = Depends(get_db)):
 
     session = Session(
         user_id=payload.user_id,
-        org_id=payload.org_id,
-        start_time=payload.start_time,
-        end_time=payload.end_time,
+        session_start=payload.session_start,
+        session_end=payload.session_end,
         duration=payload.duration,
     )
     db.add(session)
@@ -76,14 +75,18 @@ def create_session(payload: SessionCreate, db: DBSession = Depends(get_db)):
 # ── Events ────────────────────────────────────────────────────────────────────
 
 @router.post("/events", response_model=EventRead, status_code=status.HTTP_201_CREATED)
-def create_event(payload: EventCreate, db: DBSession = Depends(get_db)):
+def create_event(
+    payload: EventCreate,
+    db: DBSession = Depends(get_db),
+    org_id: int = Depends(get_current_org),
+):
     """Record a user event (click, page_view, etc.)."""
     if not db.get(User, payload.user_id):
         raise HTTPException(status_code=404, detail=f"User {payload.user_id} not found")
 
     event = Event(
         user_id=payload.user_id,
-        org_id=payload.org_id,
+        org_id=org_id,
         session_id=payload.session_id,
         event_type=payload.event_type,
         feature_name=payload.feature_name,
@@ -132,26 +135,28 @@ async def ingest_csv(
 
     def ensure_user(uid: int):
         if not db.get(User, uid):
-            db.add(User(id=uid, org_id=org_id))
+            db.add(User(id=uid))
             db.flush()
 
     try:
-        if "start_time" in headers:
+        if "session_start" in headers or "start_time" in headers:
             # ── Session CSV ───────────────────────────────────────────────────
             for i, row in enumerate(reader, start=2):  # row 1 = header
                 try:
                     uid = int(row["user_id"])
                     ensure_user(uid)
-                    
-                    start = datetime.fromisoformat(row["start_time"].strip())
-                    end = datetime.fromisoformat(row["end_time"].strip()) if row.get("end_time", "").strip() else None
+
+                    start_key = "session_start" if "session_start" in headers else "start_time"
+                    end_key = "session_end" if "session_end" in headers else "end_time"
+                    start = datetime.fromisoformat(row[start_key].strip())
+                    end = datetime.fromisoformat(row[end_key].strip()) if row.get(end_key, "").strip() else None
                     dur_raw = row.get("duration", "").strip()
                     dur = float(dur_raw) if dur_raw else None
 
                     if dur is None and end is not None:
                         dur = max(0.0, (end - start).total_seconds())
 
-                    db.add(Session(user_id=uid, org_id=org_id, start_time=start, end_time=end, duration=dur))
+                    db.add(Session(user_id=uid, session_start=start, session_end=end, duration=dur))
                     sessions_added += 1
                 except Exception as exc:
                     errors.append(f"Row {i}: {exc}")
@@ -186,7 +191,9 @@ async def ingest_csv(
                 except Exception as exc:
                     errors.append(f"Row {i}: {exc}")
         else:
-            raise ValueError("CSV headers not recognised. Expected 'start_time' or 'event_type' column.")
+            raise ValueError(
+                "CSV headers not recognised. Expected 'start_time'/'session_start' or 'event_type' column."
+            )
             
         if errors and (sessions_added > 0 or events_added > 0):
             log.status = "partial"
@@ -197,7 +204,7 @@ async def ingest_csv(
 
         log.rows_processed = sessions_added + events_added
         if errors:
-            log.error_message = "\\n".join(errors[:10])
+            log.error_message = "\n".join(errors[:10])
 
         db.commit()
     except Exception as e:

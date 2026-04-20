@@ -9,8 +9,7 @@ Now includes: org_id, session_id (nullable), feature_name, metadata JSONB.
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Index, Integer, String
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -27,7 +26,7 @@ class Event(Base):
         Integer, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True
     )
     org_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+        Integer, nullable=False
     )
     # Flexible string label: "page_view", "button_click", "search", "feature_use", etc.
     event_type: Mapped[str] = mapped_column(String(100), nullable=False)
@@ -39,7 +38,7 @@ class Event(Base):
         nullable=False,
     )
     # Arbitrary JSON metadata (page, properties, etc.)
-    event_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSONB, nullable=True)
+    event_metadata: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSON, nullable=True)
 
     user: Mapped["User"] = relationship("User", back_populates="events")  # type: ignore[name-defined]
 

@@ -10,14 +10,20 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
 
-# Connection pool tuned for FastAPI async workloads
-engine = create_engine(
-    settings.database_url,
-    pool_pre_ping=True,       # Test connections before use
-    pool_size=10,
-    max_overflow=20,
-    echo=False,               # Set True to log all SQL statements
-)
+if settings.database_url.startswith("sqlite"):
+    engine = create_engine(
+        settings.database_url,
+        connect_args={"check_same_thread": False},
+        echo=False,
+    )
+else:
+    engine = create_engine(
+        settings.database_url,
+        pool_pre_ping=True,       # Test connections before use
+        pool_size=10,
+        max_overflow=20,
+        echo=False,               # Set True to log all SQL statements
+    )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
