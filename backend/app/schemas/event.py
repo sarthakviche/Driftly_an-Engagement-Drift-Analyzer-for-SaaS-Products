@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Any, Optional
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class EventCreate(BaseModel):
@@ -13,7 +13,7 @@ class EventCreate(BaseModel):
 
 
 class EventRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     id: int
     user_id: int
@@ -21,4 +21,4 @@ class EventRead(BaseModel):
     timestamp: datetime
     session_id: Optional[int] = None
     feature_name: Optional[str] = None
-    metadata: Optional[dict[str, Any]] = None
+    event_metadata: Optional[dict[str, Any]] = Field(None, alias="metadata")

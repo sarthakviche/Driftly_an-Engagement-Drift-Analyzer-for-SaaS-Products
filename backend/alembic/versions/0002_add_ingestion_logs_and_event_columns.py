@@ -1,6 +1,6 @@
 """Add ingestion_logs table and new event columns
 
-Revision ID: 0002_add_ingestion_logs_and_event_columns
+Revision ID: 0002_ingest_logs_events
 Revises: 0001_initial
 Create Date: 2026-04-19
 
@@ -12,7 +12,7 @@ Changes:
 from alembic import op
 import sqlalchemy as sa
 
-revision = "0002_add_ingestion_logs_and_event_columns"
+revision = "0002_ingest_logs_events"
 down_revision = "0001_initial"
 branch_labels = None
 depends_on = None

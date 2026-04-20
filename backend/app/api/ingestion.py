@@ -139,15 +139,17 @@ async def ingest_csv(
             db.flush()
 
     try:
-        if "session_start" in headers:
+        if "session_start" in headers or "start_time" in headers:
             # ── Session CSV ───────────────────────────────────────────────────
             for i, row in enumerate(reader, start=2):  # row 1 = header
                 try:
                     uid = int(row["user_id"])
                     ensure_user(uid)
 
-                    start = datetime.fromisoformat(row["session_start"].strip())
-                    end = datetime.fromisoformat(row["session_end"].strip()) if row.get("session_end", "").strip() else None
+                    start_key = "session_start" if "session_start" in headers else "start_time"
+                    end_key = "session_end" if "session_end" in headers else "end_time"
+                    start = datetime.fromisoformat(row[start_key].strip())
+                    end = datetime.fromisoformat(row[end_key].strip()) if row.get(end_key, "").strip() else None
                     dur_raw = row.get("duration", "").strip()
                     dur = float(dur_raw) if dur_raw else None
 
@@ -189,7 +191,9 @@ async def ingest_csv(
                 except Exception as exc:
                     errors.append(f"Row {i}: {exc}")
         else:
-            raise ValueError("CSV headers not recognised. Expected 'start_time' or 'event_type' column.")
+            raise ValueError(
+                "CSV headers not recognised. Expected 'start_time'/'session_start' or 'event_type' column."
+            )
             
         if errors and (sessions_added > 0 or events_added > 0):
             log.status = "partial"

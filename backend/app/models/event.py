@@ -26,7 +26,7 @@ class Event(Base):
         Integer, ForeignKey("sessions.id", ondelete="SET NULL"), nullable=True
     )
     org_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+        Integer, nullable=False
     )
     # Flexible string label: "page_view", "button_click", "search", "feature_use", etc.
     event_type: Mapped[str] = mapped_column(String(100), nullable=False)

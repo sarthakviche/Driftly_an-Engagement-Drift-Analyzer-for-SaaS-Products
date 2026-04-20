@@ -17,7 +17,7 @@ class IngestionLog(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     org_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+        Integer, nullable=False
     )
     file_name: Mapped[str] = mapped_column(String(255), nullable=False)
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="processing")
