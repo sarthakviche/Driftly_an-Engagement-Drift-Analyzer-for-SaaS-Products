@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driftly | Risk Monitor</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#4e4bd5",
+                        "surface-dim": "#dbdad9",
+                        "tertiary": "#6451a8",
+                        "tertiary-container": "#b4a0fe",
+                        "inverse-primary": "#8382ff",
+                        "secondary-fixed": "#94f6c6",
+                        "surface": "#fcf9f8",
+                        "on-primary-container": "#000000",
+                        "surface-container": "#f0edec",
+                        "primary-dim": "#413dc9",
+                        "secondary": "#006d4a",
+                        "on-tertiary-fixed-variant": "#3b267d",
+                        "tertiary-dim": "#58459b",
+                        "on-secondary": "#e6ffee",
+                        "on-primary": "#fbf7ff",
+                        "on-primary-fixed-variant": "#020027",
+                        "surface-variant": "#e4e2e1",
+                        "tertiary-fixed": "#b4a0fe",
+                        "on-background": "#323232",
+                        "background": "#fcf9f8",
+                        "on-surface": "#323232",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "on-error-container": "#6e0523",
+                        "secondary-container": "#94f6c6",
+                        "on-tertiary": "#fdf7ff",
+                        "primary-fixed": "#7472fd",
+                        "secondary-dim": "#005f40",
+                        "outline-variant": "#b3b2b1",
+                        "outline": "#7b7b7a",
+                        "error-container": "#f97386",
+                        "on-secondary-fixed-variant": "#006947",
+                        "error-dim": "#6b0221",
+                        "inverse-surface": "#0e0e0e",
+                        "on-secondary-container": "#005e3f",
+                        "on-primary-fixed": "#000000",
+                        "primary": "#4e4bd5",
+                        "primary-container": "#7472fd",
+                        "on-surface-variant": "#5f5f5e",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#a8364b",
+                        "on-secondary-fixed": "#004930",
+                        "on-tertiary-container": "#321c74",
+                        "secondary-fixed-dim": "#86e8b8",
+                        "tertiary-fixed-dim": "#a793f0",
+                        "inverse-on-surface": "#9e9c9c",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed-dim": "#6765ef",
+                        "on-tertiary-fixed": "#17004d",
+                        "on-error": "#fff7f7",
+                        "surface-container-high": "#eae8e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass { background: rgba(252, 249, 248, 0.6); backdrop-filter: blur(20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- NavigationDrawer Shell -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-neutral-950 h-full w-72 rounded-r-none border-r-0 font-['Manrope'] font-bold tracking-tight text-neutral-100">
+<div class="p-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shift</span>
+</div>
+<div>
+<div class="text-2xl font-black text-white tracking-tighter">Driftly</div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Premium Tier</div>
+</div>
+</div>
+<nav class="flex-1 mt-4 px-2">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-4 group-hover:text-indigo-500" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center bg-neutral-900 text-white font-bold rounded-lg my-1 mx-2 px-4 py-3 transition-transform scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined mr-4 text-indigo-500" data-icon="monitoring">monitoring</span>
+                Risk Monitor
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-4 group-hover:text-indigo-500" data-icon="featured_play_list">featured_play_list</span>
+                Features
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-4 group-hover:text-indigo-500" data-icon="database">database</span>
+                Data
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-4 group-hover:text-indigo-500" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-6 bg-neutral-900 mx-4 mb-8 rounded-2xl">
+<div class="flex items-center gap-3 mb-3">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-neutral-700" data-alt="Close up portrait of a professional woman with a clean minimalist aesthetic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDozPAnUR1QPO43JwSO3kjMPONVW7T8lWuBXgyXLR_F1ByXpzXp5vo6vpky6Dia1ftbDjuPk9vi92Muwlh6PqdUkdtUSdE2BkweytfU1PdRLht9ptD4-bVyb1LYeBD95H7m_FVoTPTAcz4D_lgJg51D9a4UhNY4cxXMMmOho50m6jhD1XI6_L0OddrJhyenErietC3l2TwNwafH5Fj9-sNbW5O4abT_XWIJrj-cNuvF8_EY4wZN0dqiFLtLf1Ehu5rIEMT7ReCyr1PJ"/>
+<div class="text-xs">
+<p class="text-white">Alex Rivera</p>
+<p class="text-neutral-500">Admin</p>
+</div>
+</div>
+<div class="h-1 bg-neutral-800 rounded-full overflow-hidden">
+<div class="h-full bg-indigo-500 w-3/4"></div>
+</div>
+<p class="text-[10px] text-neutral-500 mt-2">75% Usage Tier</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 z-30 px-8 h-20 flex items-center justify-between bg-stone-50/80 backdrop-blur-xl shadow-sm shadow-stone-200/50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-stone-100 rounded-full p-2 transition-all cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-['Manrope'] font-extrabold text-stone-900 tracking-tight text-xl">Risk Monitor</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center overflow-hidden">
+<img alt="Profile" data-alt="Modern professional headshot of a business executive in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ5iKRCOXM0LI127-OjrysC80JVXVy5rHjfIFEghAFyUh2gMcBh9IevWnzIocI58Ww8zKUEGAXsjOIKfzjRUALGoXy8bSImQHIMPdj8EYeLN2vhGW8vRe47ryBK5464OleivQzyap3MFiTb4x3-yDHOpABwssXLZTB5qQShkShhrDVyWzH1anACeZsQsN6S9xPeqYWrQ4pdE9CBKV8oApQMIUpwnUi7haxjps_oQDS_c7HQqc5bpe9rrx97kpbQ_VIVzkJxBaGfC20"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="pt-28 pb-20 px-10">
+<!-- Insights Panel (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<!-- Primary Insight Card -->
+<div class="lg:col-span-2 p-8 rounded-xl bg-gradient-to-br from-indigo-600 to-primary-dim text-white flex flex-col justify-between overflow-hidden relative shadow-xl shadow-indigo-200/40">
+<div class="relative z-10">
+<div class="inline-flex items-center px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold tracking-wider mb-6">
+<span class="material-symbols-outlined text-[14px] mr-2" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                            PREDICTIVE INSIGHT
+                        </div>
+<h2 class="text-3xl font-['Manrope'] font-bold leading-tight mb-4">
+                            Users who stopped using <span class="underline decoration-indigo-300">Feature X</span> dropped 34% in engagement.
+                        </h2>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-3">
+<div class="p-3 bg-white/10 rounded-lg">
+<span class="material-symbols-outlined text-white" data-icon="campaign">campaign</span>
+</div>
+<div>
+<p class="text-xs text-indigo-100 font-medium uppercase tracking-widest">Recommended Action</p>
+<p class="text-lg font-semibold">Trigger re-engagement campaign</p>
+</div>
+</div>
+<button class="px-6 py-3 bg-white text-indigo-600 rounded-xl font-bold text-sm hover:bg-stone-50 transition-all shadow-lg active:scale-95">
+                            Apply Automation
+                        </button>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Secondary Metric Card -->
+<div class="p-8 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-center">
+<span class="material-symbols-outlined text-error mb-4" data-icon="trending_up">trending_up</span>
+<p class="text-on-surface-variant font-medium text-sm">Churn Probability</p>
+<h3 class="text-5xl font-['Manrope'] font-extrabold text-stone-900 mt-2 mb-4 tracking-tighter">18.4%</h3>
+<div class="flex items-center text-error text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="arrow_upward">arrow_upward</span>
+                        2.1% FROM LAST WEEK
+                    </div>
+</div>
+</div>
+<!-- Risk Monitor Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-8 py-6 flex items-center justify-between border-b border-stone-100/50">
+<h3 class="text-xl font-bold font-['Manrope'] text-stone-900">User Health Monitoring</h3>
+<div class="flex gap-4">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-2 text-xs font-bold bg-white text-indigo-600 rounded-md shadow-sm">Active</button>
+<button class="px-4 py-2 text-xs font-bold text-on-surface-variant">Archived</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-stone-200 rounded-lg text-sm font-medium hover:bg-stone-50">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.1em] text-on-surface-variant">User Profile</th>
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.1em] text-on-surface-variant">Risk Level</th>
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.1em] text-on-surface-variant">Activity Velocity</th>
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.1em] text-on-surface-variant">Last Seen</th>
+<th class="px-8 py-4 text-[10px] font-bold uppercase tracking-[0.1em] text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-stone-100/30">
+<!-- Table Row: Critical -->
+<tr class="group hover:bg-stone-50/80 transition-colors cursor-pointer">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="Close up headshot of a creative professional man with glasses against a pastel studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rLLk5YkCQzMsO200ECNO49SvtUQsuoB3QnaHvrJP69mCrV-roeIdvMUKVxbSHC3dV2mWaJD1pjsGwl21iPEXb2YwVoEAcsTQbiwmaY4-pGXGPy0FYbRtWEFycFxM6zhmpFnAhZyYsRWNZDavgdiUSIEtG8LWiQUva-XRRF8ZwlCWQfPh-2rPiw_bM6ix6fO_z9kBOmnG6rNQvtTa3IlJ10JQ-Qhf_Nrv19ZsgV_KAz1LPrq1VNfHKhoo745nD_Er9ygCWV0lbujk"/>
+</div>
+<div>
+<p class="font-bold text-stone-900">Dianne Russell</p>
+<p class="text-sm text-on-surface-variant">dianne.r@corp.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-error-container text-on-error-container">
+                                        Critical Risk
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-error w-1/4"></div>
+</div>
+<p class="text-xs font-medium text-error mt-2">-68% Velocity</p>
+</td>
+<td class="px-8 py-6 text-on-surface-variant font-medium">3 days ago</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 hover:bg-stone-100 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Table Row: Warning -->
+<tr class="group hover:bg-stone-50/80 transition-colors cursor-pointer">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="Portrait of a young woman smiling with soft sunlight from the side in a minimal modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPt308j-XvjGv2PA8zbTL7FD0p8XKKnJPH0wdGnSym_N269WHfUhaaHAafdDk1HFkmS_xX_9WEWWXe59rVMCMkAUIaKgC6i-ndXuZlYl05JW6mGHCNDclHANOHATF89KIvdOvEp-X4RACSs58qDklAAEGIKUxqaH4GKv9P3cVu5JNdMUmDwfW0xi8Dtzs2m9QQhS7sY4XQxsMhoCLtobHR3Oknabd6uY22vmwUay_SgyoVc8GUG_QiSiY3QJ0AmXC1ez9ToYbM_s_y"/>
+</div>
+<div>
+<p class="font-bold text-stone-900">Guy Hawkins</p>
+<p class="text-sm text-on-surface-variant">guy.h@startup.io</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-tertiary-fixed-dim text-on-tertiary-fixed-variant">
+                                        Warning
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/5"></div>
+</div>
+<p class="text-xs font-medium text-tertiary mt-2">-12% Velocity</p>
+</td>
+<td class="px-8 py-6 text-on-surface-variant font-medium">14 hours ago</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 hover:bg-stone-100 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Table Row: Low Risk -->
+<tr class="group hover:bg-stone-50/80 transition-colors cursor-pointer">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="Professional profile photo of a man in his 40s with a confident expression and blurred office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVj7IyynLRIknMUXeAGhMCuIDoxCLXGwg2fpRVfVWzplsbfUk-wg6-A49tLB4Zq6z_WBokL-lCaxKgdZr6HehXvtn563ftDX2WCA2wH57gDszGywgeYFsJBa4qG43bZzCttQlrEzDY9BU3Yba84G4snvg7o9y9xiprcsgkShdB5yLGozykqNNLcmxqHttJ_As5bXbzFBgISldWG7jRXmA4tWJ297cYL427QadUoi2GcLXZkf3QJ5Yw-VfG1L1sQsO86FoIeiAUspsH"/>
+</div>
+<div>
+<p class="font-bold text-stone-900">Kristin Watson</p>
+<p class="text-sm text-on-surface-variant">watson_k@enterprise.co</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container">
+                                        Low Risk
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+<p class="text-xs font-medium text-secondary mt-2">+15% Velocity</p>
+</td>
+<td class="px-8 py-6 text-on-surface-variant font-medium">Just now</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 hover:bg-stone-100 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Table Row: Critical -->
+<tr class="group hover:bg-stone-50/80 transition-colors cursor-pointer">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-stone-100 flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="Minimalist studio portrait of a woman with short hair wearing a navy blue turtleneck" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3Ags3GenBQ1WCirAJl7NkVy0nhDdOaaW4mVBtnGeMyeUfK52-34B-LGDJ8mIjgXLbLfeJs552-6bNHZ7YqwRjzz_ZXGSZlASqZpo32ZDOAT1hZyLWE6wXYMrNgJmxKE-eyK8Dt7liYCAwzUUUYRmhxV2x_z1EZu38XwADZewq8QJnuJC4v1Vm1IpVMM5h57KLuOhCkGPY8ysaQd9oqzMLPFHasM_gwFW5FlZ-_yuGO6xVQi7ygItFeYFiRSW0_oAg1l0GIsGxqkvL"/>
+</div>
+<div>
+<p class="font-bold text-stone-900">Robert Fox</p>
+<p class="text-sm text-on-surface-variant">fox.robert@tech.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-error-container text-on-error-container">
+                                        Critical Risk
+                                    </span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[10%]"></div>
+</div>
+<p class="text-xs font-medium text-error mt-2">-89% Velocity</p>
+</td>
+<td class="px-8 py-6 text-on-surface-variant font-medium">1 week ago</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 hover:bg-stone-100 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 bg-surface-container-low/20 flex items-center justify-between">
+<p class="text-sm text-on-surface-variant">Showing 4 of 248 high-risk users</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-indigo-600 text-white rounded-lg shadow-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-lg hover:bg-white transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-lg hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-stone-200/50 flex flex-col md:flex-row justify-between items-center gap-4 bg-stone-50 py-12 px-8 font-['Inter'] text-sm text-stone-500">
+<div class="font-['Manrope'] font-bold text-stone-900">
+                Driftly
+            </div>
+<div>
+                © 2024 Driftly. Predictive Canvas Intelligence.
+            </div>
+<div class="flex gap-8">
+<a class="text-stone-500 hover:text-indigo-500 transition-colors" href="#">Privacy Policy</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors" href="#">Terms of Service</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors" href="#">Documentation</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors" href="#">API</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Hidden as per guidance on detail/monitor screens, but mapped for structure) -->
+<!-- The prompt says: "You MUST suppress the FAB on Settings, Profile, Details, and Transactional screens." -->
+</body></html>

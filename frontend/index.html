@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driftly | Predictive Canvas Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#4e4bd5",
+                      "surface-dim": "#dbdad9",
+                      "tertiary": "#6451a8",
+                      "tertiary-container": "#b4a0fe",
+                      "inverse-primary": "#8382ff",
+                      "secondary-fixed": "#94f6c6",
+                      "surface": "#fcf9f8",
+                      "on-primary-container": "#000000",
+                      "surface-container": "#f0edec",
+                      "primary-dim": "#413dc9",
+                      "secondary": "#006d4a",
+                      "on-tertiary-fixed-variant": "#3b267d",
+                      "tertiary-dim": "#58459b",
+                      "on-secondary": "#e6ffee",
+                      "on-primary": "#fbf7ff",
+                      "on-primary-fixed-variant": "#020027",
+                      "surface-variant": "#e4e2e1",
+                      "tertiary-fixed": "#b4a0fe",
+                      "on-background": "#323232",
+                      "background": "#fcf9f8",
+                      "on-surface": "#323232",
+                      "surface-container-highest": "#e4e2e1",
+                      "surface-container-low": "#f6f3f2",
+                      "on-error-container": "#6e0523",
+                      "secondary-container": "#94f6c6",
+                      "on-tertiary": "#fdf7ff",
+                      "primary-fixed": "#7472fd",
+                      "secondary-dim": "#005f40",
+                      "outline-variant": "#b3b2b1",
+                      "outline": "#7b7b7a",
+                      "error-container": "#f97386",
+                      "on-secondary-fixed-variant": "#006947",
+                      "error-dim": "#6b0221",
+                      "inverse-surface": "#0e0e0e",
+                      "on-secondary-container": "#005e3f",
+                      "on-primary-fixed": "#000000",
+                      "primary": "#4e4bd5",
+                      "primary-container": "#7472fd",
+                      "on-surface-variant": "#5f5f5e",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#a8364b",
+                      "on-secondary-fixed": "#004930",
+                      "on-tertiary-container": "#321c74",
+                      "secondary-fixed-dim": "#86e8b8",
+                      "tertiary-fixed-dim": "#a793f0",
+                      "inverse-on-surface": "#9e9c9c",
+                      "surface-bright": "#fcf9f8",
+                      "primary-fixed-dim": "#6765ef",
+                      "on-tertiary-fixed": "#17004d",
+                      "on-error": "#fff7f7",
+                      "surface-container-high": "#eae8e7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-effect { background: rgba(252, 249, 248, 0.6); backdrop-filter: blur(20px); }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

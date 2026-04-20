@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driftly | Feature Adoption Intelligence</title>
+<!-- Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#4e4bd5",
+                    "surface-dim": "#dbdad9",
+                    "tertiary": "#6451a8",
+                    "tertiary-container": "#b4a0fe",
+                    "inverse-primary": "#8382ff",
+                    "secondary-fixed": "#94f6c6",
+                    "surface": "#fcf9f8",
+                    "on-primary-container": "#000000",
+                    "surface-container": "#f0edec",
+                    "primary-dim": "#413dc9",
+                    "secondary": "#006d4a",
+                    "on-tertiary-fixed-variant": "#3b267d",
+                    "tertiary-dim": "#58459b",
+                    "on-secondary": "#e6ffee",
+                    "on-primary": "#fbf7ff",
+                    "on-primary-fixed-variant": "#020027",
+                    "surface-variant": "#e4e2e1",
+                    "tertiary-fixed": "#b4a0fe",
+                    "on-background": "#323232",
+                    "background": "#fcf9f8",
+                    "on-surface": "#323232",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-low": "#f6f3f2",
+                    "on-error-container": "#6e0523",
+                    "secondary-container": "#94f6c6",
+                    "on-tertiary": "#fdf7ff",
+                    "primary-fixed": "#7472fd",
+                    "secondary-dim": "#005f40",
+                    "outline-variant": "#b3b2b1",
+                    "outline": "#7b7b7a",
+                    "error-container": "#f97386",
+                    "on-secondary-fixed-variant": "#006947",
+                    "error-dim": "#6b0221",
+                    "inverse-surface": "#0e0e0e",
+                    "on-secondary-container": "#005e3f",
+                    "on-primary-fixed": "#000000",
+                    "primary": "#4e4bd5",
+                    "primary-container": "#7472fd",
+                    "on-surface-variant": "#5f5f5e",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#a8364b",
+                    "on-secondary-fixed": "#004930",
+                    "on-tertiary-container": "#321c74",
+                    "secondary-fixed-dim": "#86e8b8",
+                    "tertiary-fixed-dim": "#a793f0",
+                    "inverse-on-surface": "#9e9c9c",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed-dim": "#6765ef",
+                    "on-tertiary-fixed": "#17004d",
+                    "on-error": "#fff7f7",
+                    "surface-container-high": "#eae8e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- NavigationDrawer Shell -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-neutral-950 h-full w-72 rounded-r-none border-r-0">
+<!-- Brand Header -->
+<div class="px-6 py-8 flex flex-col items-start gap-1">
+<div class="text-2xl font-black text-white tracking-tighter">Driftly</div>
+<div class="font-['Manrope'] font-bold tracking-tight text-neutral-100 text-sm">See user drop-off before it happens.</div>
+<div class="mt-2 inline-flex px-2 py-0.5 rounded bg-neutral-800 text-[10px] uppercase tracking-widest text-neutral-400 font-bold">Premium Tier</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 px-2 space-y-1">
+<!-- Overview -->
+<a class="text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-neutral-800 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-white" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Overview</span>
+</a>
+<!-- Risk Monitor -->
+<a class="text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-neutral-800 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-white" data-icon="monitoring">monitoring</span>
+<span class="font-medium">Risk Monitor</span>
+</a>
+<!-- Features (Active) -->
+<a class="bg-neutral-900 text-white font-bold rounded-lg my-1 mx-2 px-4 py-3 flex items-center gap-3 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined text-indigo-500" data-icon="featured_play_list" style="font-variation-settings: 'FILL' 1;">featured_play_list</span>
+<span>Features</span>
+</a>
+<!-- Data -->
+<a class="text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-neutral-800 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-white" data-icon="database">database</span>
+<span class="font-medium">Data</span>
+</a>
+<!-- Settings -->
+<a class="text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 flex items-center gap-3 hover:bg-neutral-800 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-white" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<!-- Profile / Bottom Footer of Nav -->
+<div class="p-6 bg-neutral-900 mt-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center border border-neutral-700">
+<span class="material-symbols-outlined text-neutral-400" data-icon="face">face</span>
+</div>
+<div>
+<div class="text-sm font-bold text-white">Product Admin</div>
+<div class="text-xs text-neutral-500">View Account</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 z-30 px-8 h-20 flex items-center justify-between bg-stone-50/80 backdrop-blur-xl shadow-sm shadow-stone-200/50">
+<h1 class="text-2xl font-extrabold text-stone-900 tracking-tight">Features</h1>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6 mr-6">
+<button class="text-stone-500 font-medium hover:text-indigo-600 transition-colors">Documentation</button>
+<button class="text-stone-500 font-medium hover:text-indigo-600 transition-colors">Support</button>
+</div>
+<button class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center hover:bg-stone-200 transition-all active:opacity-70">
+<span class="material-symbols-outlined text-stone-700" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-highest">
+<img alt="User profile" data-alt="Professional headshot of a product manager in a studio setting with soft natural lighting and a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwJmN90KVWp9IzllXuVMldakdCmOIEp9ejpnvQjsCqlcyYYue-0lJOT3TVfi2vSi1lWccms-aOsxC3TF9kWyG2dKX40yVZNXzs7_gGhbQp95f6HC2RTuSRfRGt_5NN6vjayXRtXFEmWc161xr_J7hW4hWHKsr_YfLh5JpavrpBr8MMZ9wH8FMgZjt2ZNLBTaB64asO29P8iKL8Zp7UJ8gSJpgCn8kS5Tz_w9DtMy-fCrb3MLv0BW834PWJUcTgkHHw1EJnFTEw5qTy"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 p-12 space-y-12">
+<!-- Hero Insight Section (Bento Style) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Insight Alert -->
+<div class="lg:col-span-2 bg-error-container/10 p-8 rounded-xl flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-12 -top-12 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="trending_down">trending_down</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-bold text-error uppercase tracking-widest text-xs">Critical Feature Insight</span>
+</div>
+<h2 class="text-3xl font-extrabold text-on-surface leading-tight mb-4 max-w-lg">
+                            Feature 'Quick Order' adoption dropped <span class="text-error">22%</span> after launch week.
+                        </h2>
+<p class="text-on-surface-variant max-w-md leading-relaxed">
+                            The drop-off is localized to mobile users who navigated via the secondary menu. Consider moving 'Quick Order' to the primary floating action button.
+                        </p>
+</div>
+<div class="mt-8">
+<button class="px-6 py-3 bg-white text-on-surface font-bold rounded-xl shadow-sm hover:shadow-md transition-all flex items-center gap-2 group">
+                            Deep Dive Research
+                            <span class="material-symbols-outlined text-indigo-500 group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Metric -->
+<div class="bg-tertiary-container/15 p-8 rounded-xl flex flex-col justify-center">
+<div class="text-tertiary font-bold uppercase tracking-widest text-xs mb-2">Overall Adoption Score</div>
+<div class="text-6xl font-black text-on-surface mb-2">64<span class="text-2xl text-tertiary-dim">%</span></div>
+<div class="flex items-center gap-1 text-secondary font-semibold text-sm">
+<span class="material-symbols-outlined text-xs" data-icon="expand_less">expand_less</span>
+<span>4.2% from last month</span>
+</div>
+<div class="mt-6 h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 64%"></div>
+</div>
+</div>
+</section>
+<!-- Feature Adoption Grid -->
+<section class="space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<h3 class="text-xl font-bold text-stone-900">Feature Performance</h3>
+<p class="text-stone-500 text-sm">Real-time engagement tracking across all core modules.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-low text-stone-400 hover:text-stone-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-low text-stone-400 hover:text-stone-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature Card: Quick Order -->
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-indigo-100">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-error-container/20 rounded-xl text-error">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-error-container/10 text-error text-[10px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_down">trending_down</span> 22%
+                            </div>
+</div>
+<h4 class="font-bold text-lg mb-1">Quick Order</h4>
+<div class="text-3xl font-extrabold text-stone-900">18.4%</div>
+<div class="text-stone-400 text-xs mt-1 uppercase tracking-tighter">Active Adoption</div>
+</div>
+<!-- Feature Card: Advanced Analytics -->
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-indigo-100">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary-container/20 rounded-xl text-secondary">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-secondary-container/10 text-secondary text-[10px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 14%
+                            </div>
+</div>
+<h4 class="font-bold text-lg mb-1">Analytics Hub</h4>
+<div class="text-3xl font-extrabold text-stone-900">42.1%</div>
+<div class="text-stone-400 text-xs mt-1 uppercase tracking-tighter">Active Adoption</div>
+</div>
+<!-- Feature Card: User Segments -->
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-indigo-100">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-tertiary-container/20 rounded-xl text-tertiary">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-stone-100 text-stone-500 text-[10px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="horizontal_rule">horizontal_rule</span> 0%
+                            </div>
+</div>
+<h4 class="font-bold text-lg mb-1">User Segments</h4>
+<div class="text-3xl font-extrabold text-stone-900">89.2%</div>
+<div class="text-stone-400 text-xs mt-1 uppercase tracking-tighter">Active Adoption</div>
+</div>
+<!-- Feature Card: Global Search -->
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-transparent hover:border-indigo-100">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-indigo-50 rounded-xl text-primary">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-secondary-container/10 text-secondary text-[10px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 3%
+                            </div>
+</div>
+<h4 class="font-bold text-lg mb-1">Global Search</h4>
+<div class="text-3xl font-extrabold text-stone-900">94.8%</div>
+<div class="text-stone-400 text-xs mt-1 uppercase tracking-tighter">Active Adoption</div>
+</div>
+</div>
+</section>
+<!-- Comparison Chart / Visual Data Section -->
+<section class="bg-surface-container-low rounded-2xl p-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h3 class="text-xl font-bold text-stone-900">Retention by Feature Cohort</h3>
+<p class="text-stone-500 text-sm">Users who interact with core features have 3.4x higher LTV.</p>
+</div>
+<div class="flex bg-white rounded-full p-1 shadow-sm">
+<button class="px-4 py-2 text-xs font-bold rounded-full bg-primary text-white">Daily</button>
+<button class="px-4 py-2 text-xs font-bold rounded-full text-stone-500 hover:bg-stone-50">Weekly</button>
+<button class="px-4 py-2 text-xs font-bold rounded-full text-stone-500 hover:bg-stone-50">Monthly</button>
+</div>
+</div>
+<div class="aspect-[16/6] w-full relative flex items-end gap-2 overflow-hidden px-4 border-b border-stone-200">
+<!-- Synthetic Chart Bar 1 -->
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 transition-all rounded-t-lg group relative" style="height: 60%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">60%</div>
+</div>
+<!-- Bar 2 -->
+<div class="flex-1 bg-primary/30 hover:bg-primary/40 transition-all rounded-t-lg group relative" style="height: 45%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">45%</div>
+</div>
+<!-- Bar 3 -->
+<div class="flex-1 bg-primary/10 hover:bg-primary/40 transition-all rounded-t-lg group relative" style="height: 80%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">80%</div>
+</div>
+<!-- Bar 4 (Drop off highlighted) -->
+<div class="flex-1 bg-error/20 hover:bg-error/40 transition-all rounded-t-lg group relative" style="height: 32%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-error text-white text-[10px] px-2 py-1 rounded">32%</div>
+</div>
+<!-- Bar 5 -->
+<div class="flex-1 bg-primary/25 hover:bg-primary/40 transition-all rounded-t-lg group relative" style="height: 55%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">55%</div>
+</div>
+<!-- Bar 6 -->
+<div class="flex-1 bg-primary/15 hover:bg-primary/40 transition-all rounded-t-lg group relative" style="height: 70%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">70%</div>
+</div>
+<!-- Bar 7 -->
+<div class="flex-1 bg-primary/40 hover:bg-primary/50 transition-all rounded-t-lg group relative" style="height: 90%;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-stone-900 text-white text-[10px] px-2 py-1 rounded">90%</div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-stone-400 mt-4 uppercase tracking-widest font-bold px-4">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 px-12 bg-stone-50 border-t border-stone-200/50 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col gap-2">
+<span class="font-['Manrope'] font-bold text-stone-900 text-lg">Driftly</span>
+<p class="font-['Inter'] text-sm text-stone-500">© 2024 Driftly. Predictive Canvas Intelligence.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-stone-500 hover:text-indigo-500 transition-colors font-['Inter'] text-sm" href="#">Privacy Policy</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors font-['Inter'] text-sm" href="#">Terms of Service</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors font-['Inter'] text-sm" href="#">Documentation</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors font-['Inter'] text-sm" href="#">API</a>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Only on Home/Dashboard, so we hide it here per rules, but showing the intent of a floating action) -->
+<!-- Suppression rule applied: Suppression is not active as this is the primary feature dashboard. -->
+<button class="fixed bottom-10 right-10 bg-primary text-white h-14 px-6 rounded-full shadow-2xl shadow-primary/40 flex items-center gap-3 hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-bold tracking-tight">Create Adoption Test</span>
+</button>
+</body></html>
