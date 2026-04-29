@@ -1,0 +1,5 @@
+add auth using database
+make ui better
+database preview to show tables are being organised and basically a page that won't go into production but to show entire working of database (normaisation etc)
+add insignts about what actions to be taken from this analysis (for ex: we have 10 users at risk, so we should give them 10% discount on next purchase; feature not being used nitification regarding the feature etc)
+an app that simulates an actual saas rpoduct that we are trying to simulate and extract infor from that app and integrate thaat data in our current database, like 

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driftly | Data Ingestion</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#4e4bd5",
+                "surface-dim": "#dbdad9",
+                "tertiary": "#6451a8",
+                "tertiary-container": "#b4a0fe",
+                "inverse-primary": "#8382ff",
+                "secondary-fixed": "#94f6c6",
+                "surface": "#fcf9f8",
+                "on-primary-container": "#000000",
+                "surface-container": "#f0edec",
+                "primary-dim": "#413dc9",
+                "secondary": "#006d4a",
+                "on-tertiary-fixed-variant": "#3b267d",
+                "tertiary-dim": "#58459b",
+                "on-secondary": "#e6ffee",
+                "on-primary": "#fbf7ff",
+                "on-primary-fixed-variant": "#020027",
+                "surface-variant": "#e4e2e1",
+                "tertiary-fixed": "#b4a0fe",
+                "on-background": "#323232",
+                "background": "#fcf9f8",
+                "on-surface": "#323232",
+                "surface-container-highest": "#e4e2e1",
+                "surface-container-low": "#f6f3f2",
+                "on-error-container": "#6e0523",
+                "secondary-container": "#94f6c6",
+                "on-tertiary": "#fdf7ff",
+                "primary-fixed": "#7472fd",
+                "secondary-dim": "#005f40",
+                "outline-variant": "#b3b2b1",
+                "outline": "#7b7b7a",
+                "error-container": "#f97386",
+                "on-secondary-fixed-variant": "#006947",
+                "error-dim": "#6b0221",
+                "inverse-surface": "#0e0e0e",
+                "on-secondary-container": "#005e3f",
+                "on-primary-fixed": "#000000",
+                "primary": "#4e4bd5",
+                "primary-container": "#7472fd",
+                "on-surface-variant": "#5f5f5e",
+                "surface-container-lowest": "#ffffff",
+                "error": "#a8364b",
+                "on-secondary-fixed": "#004930",
+                "on-tertiary-container": "#321c74",
+                "secondary-fixed-dim": "#86e8b8",
+                "tertiary-fixed-dim": "#a793f0",
+                "inverse-on-surface": "#9e9c9c",
+                "surface-bright": "#fcf9f8",
+                "primary-fixed-dim": "#6765ef",
+                "on-tertiary-fixed": "#17004d",
+                "on-error": "#fff7f7",
+                "surface-container-high": "#eae8e7"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- NavigationDrawer Shell -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-neutral-950 font-['Manrope'] font-bold tracking-tight text-neutral-100 w-72 rounded-r-none border-r-0">
+<div class="p-8 flex flex-col items-start gap-2">
+<div class="text-2xl font-black text-white tracking-tighter">Driftly</div>
+<div class="text-xs text-neutral-400 font-medium tracking-normal">See user drop-off before it happens.</div>
+<div class="mt-4 px-2 py-1 bg-neutral-900 rounded text-[10px] uppercase tracking-widest text-indigo-400">Premium Tier</div>
+</div>
+<nav class="flex-1 mt-4">
+<!-- Active State determined: "Data" is active for this page -->
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">monitoring</span>
+                Risk Monitor
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">featured_play_list</span>
+                Features
+            </a>
+<a class="flex items-center bg-neutral-900 text-white font-bold rounded-lg my-1 mx-2 px-4 py-3 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3 text-indigo-500">database</span>
+                Data
+            </a>
+<a class="flex items-center text-neutral-400 hover:text-neutral-200 px-4 py-3 mx-2 hover:bg-neutral-800 transition-colors duration-200 scale-95 active:scale-100 transition-transform" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="bg-neutral-900 p-4 rounded-xl flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a product manager in a modern office environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAupfk3xZR6PypRjs101UnqGwVFNEm7pUrBMfEq0rCavYXYc1nb7rdS130dteiWlGIjzAd-85UaMTdS5eKGXZetV_qwxzuhUXVMhiCktAOUd8LOgbQ_bwv-mj0GA2Eh0eq4YUeHq8Y6BEGZx7r3r3QGAtV5LDrB8-EnzKFnudfE10FcsRBEYuirNvRPnWuvaLQe93R0-_vwZpaS3ZIwyXVkQqkqHhcM8rhFFgVf6ZMYGutFBY1GYtkbl_4JF-kaIkwzF97hUC8vDXyt"/>
+<div>
+<div class="text-sm text-white">Alex Rivera</div>
+<div class="text-[10px] text-neutral-500">Growth Lead</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-72 z-30 px-8 h-16 flex items-center justify-between bg-stone-50/80 backdrop-blur-xl shadow-sm shadow-stone-200/50 font-['Manrope'] font-semibold text-stone-900">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-indigo-600 hover:bg-stone-100 p-2 rounded-full transition-all active:opacity-70">menu</button>
+<h1 class="text-xl font-extrabold tracking-tight">Data</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-6">
+<a class="text-stone-500 font-medium hover:text-indigo-600 transition-colors" href="#">Import History</a>
+<a class="text-stone-500 font-medium hover:text-indigo-600 transition-colors" href="#">Integrations</a>
+<a class="text-indigo-600 font-bold border-b-2 border-indigo-600 py-1" href="#">Direct Upload</a>
+</div>
+<div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 cursor-pointer hover:bg-stone-100 transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</header>
+<!-- Canvas Body -->
+<div class="pt-24 pb-16 px-8 max-w-7xl mx-auto space-y-8">
+<!-- Bento Hero Section -->
+<div class="grid grid-cols-12 gap-6">
+<!-- CSV Upload Card (Major Bento) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 transition-all relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="text-2xl font-bold font-headline mb-2">Ingest New Dataset</h2>
+<p class="text-on-surface-variant font-body mb-8 max-w-md">Drag your CSV or JSON exports here to begin the predictive analysis. We support all major CRM and Product analytics formats.</p>
+<div class="border-2 border-dashed border-outline-variant/30 rounded-xl p-12 flex flex-col items-center justify-center bg-surface-container-low/50 hover:bg-surface-container-low transition-colors cursor-pointer group-hover:border-primary/40">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+</div>
+<p class="text-on-surface font-semibold mb-1">Click to upload or drag and drop</p>
+<p class="text-on-surface-variant text-sm">CSV, JSON or Parquet (max. 500MB)</p>
+</div>
+</div>
+<!-- Decorative Soft Gradient Background -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+</div>
+<!-- Status & Quick Stats (Minor Bento) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between">
+<div>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Current Ingestion Status</span>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-headline font-bold text-lg">System Idle</span>
+</div>
+<p class="mt-2 text-sm text-on-surface-variant">Ready for next batch processing.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/10">
+<div class="flex justify-between text-sm mb-1">
+<span class="text-on-surface-variant">Storage Used</span>
+<span class="font-bold">42%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[42%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-primary rounded-xl p-6 text-on-primary shadow-xl shadow-primary/10 flex flex-col justify-between aspect-video lg:aspect-auto">
+<span class="material-symbols-outlined text-on-primary/80">auto_awesome</span>
+<div>
+<h3 class="font-headline font-bold text-xl leading-tight">Predictive Sync</h3>
+<p class="text-sm opacity-80 mt-1">Connect your live API for real-time drift detection.</p>
+</div>
+<button class="mt-4 bg-white/10 hover:bg-white/20 py-2 rounded-lg text-sm font-semibold transition-colors">Configure API</button>
+</div>
+</div>
+</div>
+<!-- Data Preview Section -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="p-6 flex items-center justify-between border-b border-outline-variant/10">
+<div>
+<h2 class="text-xl font-bold font-headline">Recent Ingestions</h2>
+<p class="text-sm text-on-surface-variant">Preview and manage your last 5 data uploads.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-container-high transition-colors">
+                            Filter
+                        </button>
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dim transition-all active:scale-95 shadow-sm shadow-primary/20">
+                            View All
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/30">
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Filename</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Source</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Records</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Risk Score</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Status</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-stone-100 rounded-lg text-stone-600">
+<span class="material-symbols-outlined text-sm">description</span>
+</div>
+<span class="font-semibold text-sm">user_cohort_q3.csv</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-medium">Internal S3</td>
+<td class="px-6 py-5 text-sm font-semibold">1.2M</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">
+                                        Low Risk
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-sm font-medium text-secondary">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                        Completed
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-stone-100 rounded-lg text-stone-600">
+<span class="material-symbols-outlined text-sm">data_object</span>
+</div>
+<span class="font-semibold text-sm">churn_prediction_sept.json</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-medium">Amplitude API</td>
+<td class="px-6 py-5 text-sm font-semibold">840k</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-1 bg-tertiary-fixed-dim text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">
+                                        Warning
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-sm font-medium text-tertiary">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">history</span>
+                                        Processing
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-stone-100 rounded-lg text-stone-600">
+<span class="material-symbols-outlined text-sm">table_view</span>
+</div>
+<span class="font-semibold text-sm">market_expansion_v2.csv</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-medium">Manual Upload</td>
+<td class="px-6 py-5 text-sm font-semibold">12.5k</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full uppercase tracking-tighter">
+                                        Critical
+                                    </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2 text-sm font-medium text-error">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">error</span>
+                                        Failed
+                                    </div>
+</td>
+<td class="px-6 py-5">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="w-full border-t border-stone-200/50 flex flex-col md:flex-row justify-between items-center gap-4 py-12 px-8 bg-stone-50 font-['Inter'] text-sm text-stone-500">
+<div class="font-['Manrope'] font-bold text-stone-900">
+                © 2024 Driftly. Predictive Canvas Intelligence.
+            </div>
+<div class="flex gap-8">
+<a class="text-stone-500 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">Documentation</a>
+<a class="text-stone-500 hover:text-indigo-500 transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+</div>
+</footer>
+</main>
+</body></html>

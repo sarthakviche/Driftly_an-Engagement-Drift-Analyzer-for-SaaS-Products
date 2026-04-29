@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | Driftly</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#4e4bd5",
+                    "surface-dim": "#dbdad9",
+                    "tertiary": "#6451a8",
+                    "tertiary-container": "#b4a0fe",
+                    "inverse-primary": "#8382ff",
+                    "secondary-fixed": "#94f6c6",
+                    "surface": "#fcf9f8",
+                    "on-primary-container": "#000000",
+                    "surface-container": "#f0edec",
+                    "primary-dim": "#413dc9",
+                    "secondary": "#006d4a",
+                    "on-tertiary-fixed-variant": "#3b267d",
+                    "tertiary-dim": "#58459b",
+                    "on-secondary": "#e6ffee",
+                    "on-primary": "#fbf7ff",
+                    "on-primary-fixed-variant": "#020027",
+                    "surface-variant": "#e4e2e1",
+                    "tertiary-fixed": "#b4a0fe",
+                    "on-background": "#323232",
+                    "background": "#fcf9f8",
+                    "on-surface": "#323232",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-low": "#f6f3f2",
+                    "on-error-container": "#6e0523",
+                    "secondary-container": "#94f6c6",
+                    "on-tertiary": "#fdf7ff",
+                    "primary-fixed": "#7472fd",
+                    "secondary-dim": "#005f40",
+                    "outline-variant": "#b3b2b1",
+                    "outline": "#7b7b7a",
+                    "error-container": "#f97386",
+                    "on-secondary-fixed-variant": "#006947",
+                    "error-dim": "#6b0221",
+                    "inverse-surface": "#0e0e0e",
+                    "on-secondary-container": "#005e3f",
+                    "on-primary-fixed": "#000000",
+                    "primary": "#4e4bd5",
+                    "primary-container": "#7472fd",
+                    "on-surface-variant": "#5f5f5e",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#a8364b",
+                    "on-secondary-fixed": "#004930",
+                    "on-tertiary-container": "#321c74",
+                    "secondary-fixed-dim": "#86e8b8",
+                    "tertiary-fixed-dim": "#a793f0",
+                    "inverse-on-surface": "#9e9c9c",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed-dim": "#6765ef",
+                    "on-tertiary-fixed": "#17004d",
+                    "on-error": "#fff7f7",
+                    "surface-container-high": "#eae8e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ghost-border {
+            border: 1px solid rgba(179, 178, 177, 0.15);
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #4e4bd5 0%, #413dc9 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Brand Narrative Side (Hidden on Mobile) -->
+<section class="hidden md:flex md:w-1/2 lg:w-3/5 bg-inverse-surface relative overflow-hidden items-center justify-center p-12 lg:p-24">
+<!-- Decorative Grain/Texture Background -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" data-alt="Abstract smooth gradient of deep indigo and violet flowing with subtle digital grain and noise texture for a premium tech feel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEbbxWVR6l52X6Zqmcn_2ijRnWVUWegMddDpv8SoIpVNaWxFTNJ_zPy5nnsPz1mBXq8KwMAwXyohQYWLfTd0fk-vK-pKNS_pxaEcs6SyTBBX-Vz_OtYY5ynUXpRBYk1TuD2GIRDfwQmzZV8j9HgpNmJ34P6bApUNb6m4DN0XKvnDJtiPMOtjzqQ-AL83-uYu_bFmM9lSq1mU1mcRuu4Wc8QkKDLAmeiaVeP3sV9-pxnBwEHJtCdvxKXcwnJN7NlcRwk0wfXxCu10FS'); background-size: cover; background-position: center;">
+</div>
+<div class="relative z-10 w-full max-w-2xl">
+<div class="mb-12">
+<span class="text-white font-headline text-3xl font-black tracking-tighter">Driftly</span>
+<p class="text-primary-container font-body mt-2 text-lg font-medium">See user drop-off before it happens.</p>
+</div>
+<div class="space-y-12">
+<h1 class="text-white font-headline text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Predictive insights for the <span class="text-primary-fixed">growth-obsessed.</span>
+</h1>
+<div class="grid grid-cols-1 gap-8">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-neutral-900 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed">monitoring</span>
+</div>
+<div>
+<h3 class="text-white font-headline text-xl font-bold">Real-time Risk Monitoring</h3>
+<p class="text-neutral-400 mt-1">Our AI detects churn patterns 48 hours before they materialize.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-neutral-900 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed">featured_play_list</span>
+</div>
+<div>
+<h3 class="text-white font-headline text-xl font-bold">Editorial Dashboards</h3>
+<p class="text-neutral-400 mt-1">Clean, distraction-free analysis tailored for product leaders.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Proof / Trust Element -->
+<div class="mt-20 pt-12 border-t border-white/5">
+<p class="text-white/40 text-sm font-medium tracking-widest uppercase mb-6">Trusted by innovative teams</p>
+<div class="flex flex-wrap gap-8 opacity-50 grayscale contrast-125">
+<span class="text-white font-headline font-bold text-xl">LUMINA</span>
+<span class="text-white font-headline font-bold text-xl">NEXUS</span>
+<span class="text-white font-headline font-bold text-xl">STRATA</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Side -->
+<section class="flex-1 flex flex-col bg-surface px-6 py-12 md:px-12 lg:px-24 justify-center items-center">
+<!-- Mobile Header Only -->
+<div class="md:hidden w-full max-w-md mb-12">
+<span class="text-on-surface font-headline text-2xl font-black tracking-tighter">Driftly</span>
+</div>
+<div class="w-full max-w-md">
+<header class="mb-10">
+<h2 class="text-on-surface font-headline text-3xl font-bold tracking-tight">Create your account</h2>
+<p class="text-on-surface-variant mt-2">Start your 14-day premium trial. No credit card required.</p>
+</header>
+<form class="space-y-6" onsubmit="return false;">
+<!-- Name Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-on-surface-variant" for="name">Full Name</label>
+<input class="w-full px-4 py-3.5 bg-surface-container-low ghost-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline/50" id="name" name="name" placeholder="Alex Rivera" type="text"/>
+</div>
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-on-surface-variant" for="email">Work Email</label>
+<input class="w-full px-4 py-3.5 bg-surface-container-low ghost-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline/50" id="email" name="email" placeholder="alex@company.com" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between">
+<label class="block text-sm font-medium text-on-surface-variant" for="password">Password</label>
+</div>
+<div class="relative">
+<input class="w-full px-4 py-3.5 bg-surface-container-low ghost-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all placeholder:text-outline/50" id="password" name="password" placeholder="Min. 8 characters" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="pt-2">
+<button class="w-full premium-gradient text-on-primary py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary/10 active:scale-[0.98] transition-transform flex items-center justify-center gap-2" type="submit">
+                            Create Account
+                            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Alternative Sign Up -->
+<div class="mt-8 space-y-6">
+<div class="relative">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-surface-container-highest"></div></div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest font-semibold"><span class="bg-surface px-4 text-outline">Or continue with</span></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest ghost-border rounded-xl hover:bg-surface-container-low transition-colors">
+<img alt="Google" class="w-5 h-5" data-alt="Official Google logo with vibrant primary colors on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiMgLDtVNASICxTbo_nqeleP0FSqfNPIBaeELLVtjSnlgDDKuR6KBk0SlbP-Qj71hdjZMxWVzPTkRNt7e42yGgdRaZizWA2UL_YDAelYPKsWBF_6GXwE_0pJbuyQVYPqYHndn6_PZOjZHZwY75-hvOjV7QNgvR8MVUKaCsyIiHPNgXRLpxHBmKKYIOvpTkSfCgGEPDtYEQxqBfij3OY70m91XZraO3_s9ZW5rE1J0usvk_AV9kH8FkAF3siBt1WAn0FyT7nBI5u3Za"/>
+<span class="text-sm font-semibold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 bg-surface-container-lowest ghost-border rounded-xl hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-xl text-on-surface">terminal</span>
+<span class="text-sm font-semibold">Github</span>
+</button>
+</div>
+</div>
+<footer class="mt-10 text-center">
+<p class="text-on-surface-variant text-sm">
+                        Already have an account? 
+                        <a class="text-primary font-bold hover:underline" href="#">Sign In</a>
+</p>
+</footer>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto pt-12 flex flex-wrap justify-center gap-6 text-xs font-medium text-outline">
+<a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-on-surface transition-colors" href="#">API Status</a>
+</div>
+</section>
+</main>
+</body></html>
